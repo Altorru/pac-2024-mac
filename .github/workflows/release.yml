@@ -1,0 +1,124 @@
+name: Build and Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    name: Build PAC 2024 for macOS
+    runs-on: macos-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up environment
+      run: |
+        echo "VERSION=${GITHUB_REF#refs/tags/v}" >> $GITHUB_ENV
+        echo "TAG_NAME=${GITHUB_REF#refs/tags/}" >> $GITHUB_ENV
+    
+    - name: Install dependencies
+      run: |
+        brew install create-dmg
+    
+    - name: Make scripts executable
+      run: |
+        chmod +x scripts/*.sh
+    
+    - name: Build application
+      run: |
+        ./scripts/build.sh
+    
+    - name: Create DMG
+      run: |
+        ./scripts/create-dmg.sh
+    
+    - name: Calculate checksums
+      run: |
+        cd dist
+        shasum -a 256 *.dmg > checksums.txt
+        cat checksums.txt
+    
+    - name: Upload DMG artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: PAC-2024-macOS
+        path: |
+          dist/*.dmg
+          dist/checksums.txt
+    
+    - name: Create Release
+      id: create_release
+      uses: actions/create-release@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        tag_name: ${{ github.ref }}
+        release_name: PAC 2024 for macOS ${{ env.VERSION }}
+        body: |
+          ## 🎉 PAC 2024 pour macOS - Version ${{ env.VERSION }}
+          
+          ### 📥 Installation
+          
+          1. Téléchargez le fichier `.dmg` ci-dessous
+          2. Ouvrez-le et glissez "PAC 2024" dans Applications
+          3. Lancez l'application (Cmd+Espace > "PAC 2024")
+          
+          ### ✨ Nouveautés
+          
+          - Première release du wrapper macOS pour PAC 2024
+          - Installation automatique de Wine et PAC
+          - Support Apple Silicon (M1/M2/M3) et Intel
+          - Interface macOS native
+          
+          ### 📋 Configuration requise
+          
+          - macOS 10.15 (Catalina) ou plus récent
+          - Environ 500 MB d'espace disque
+          - Connexion Internet (pour le premier lancement)
+          
+          ### ⚠️ Note importante
+          
+          Ce wrapper télécharge PAC 2024 depuis le [site officiel de axes4](https://pac.pdf-accessibility.org/) lors du premier lancement.
+          
+          PAC 2024 est développé par axes4 GmbH et est soumis à leurs [conditions d'utilisation](https://pac.pdf-accessibility.org/en/resources/general-terms).
+          
+          ### 🔐 Checksums
+          
+          ```
+          SHA-256 checksums are included in the release assets.
+          ```
+          
+          ### 🐛 Signaler un problème
+          
+          Si vous rencontrez un bug avec le **wrapper macOS**, merci d'ouvrir une [issue](https://github.com/${{ github.repository }}/issues).
+          
+          Pour les problèmes avec **PAC lui-même**, contactez le [support axes4](https://support.axes4.com/).
+          
+          ---
+          
+          **Fait avec ❤️ pour la communauté de l'accessibilité**
+        draft: false
+        prerelease: false
+    
+    - name: Upload DMG to Release
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./dist/PAC-2024-v${{ env.VERSION }}.dmg
+        asset_name: PAC-2024-v${{ env.VERSION }}.dmg
+        asset_content_type: application/x-apple-diskimage
+    
+    - name: Upload Checksums to Release
+      uses: actions/upload-release-asset@v1
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+        upload_url: ${{ steps.create_release.outputs.upload_url }}
+        asset_path: ./dist/checksums.txt
+        asset_name: checksums.txt
+        asset_content_type: text/plain

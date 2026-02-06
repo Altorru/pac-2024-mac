@@ -1,0 +1,55 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Build directories
+build/
+dist/
+dmg-temp/
+
+# Xcode
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+
+# Wine
+*.wine
+wine-prefix/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+~*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules (si vous ajoutez du JS plus tard)
+node_modules/
+
+# Python (si vous ajoutez du Python plus tard)
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+
+# Archives
+*.zip
+*.tar.gz
+*.dmg
+!dist/*.dmg
+
+# Secrets
+.env
+secrets.txt

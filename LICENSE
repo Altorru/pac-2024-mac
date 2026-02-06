@@ -1,0 +1,51 @@
+MIT License
+
+Copyright (c) 2026 PAC 2024 macOS Community Wrapper Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+IMPORTANT DISCLAIMER:
+
+This project is a community-created wrapper for running PAC 2024 on macOS.
+PAC 2024 itself is developed and owned by axes4 GmbH and is subject to their
+own licensing terms and conditions.
+
+This MIT license applies ONLY to:
+- The wrapper scripts
+- Build automation
+- macOS integration code
+- Documentation created for this wrapper
+
+This license does NOT apply to PAC 2024 itself, which is:
+- Copyright © axes4 GmbH
+- Licensed under axes4's General Terms
+- Available at: https://pac.pdf-accessibility.org/
+- Terms: https://pac.pdf-accessibility.org/en/resources/general-terms
+
+When using this wrapper, you agree to comply with both:
+1. This MIT license (for the wrapper)
+2. axes4's General Terms (for PAC 2024 itself)
+
+The wrapper automatically downloads PAC 2024 from the official axes4 website
+during first launch. No copy of PAC 2024 is included in or distributed with
+this wrapper.
+
+This project is not affiliated with, endorsed by, or sponsored by axes4 GmbH.

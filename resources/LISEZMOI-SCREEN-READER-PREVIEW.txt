@@ -1,0 +1,97 @@
+═══════════════════════════════════════════════════════════════════
+  ⚠️  Screen Reader Preview - Limitation connue sur macOS
+═══════════════════════════════════════════════════════════════════
+
+PROBLÈME:
+La fonctionnalité "Screen Reader Preview" de PAC 2024 ne fonctionne 
+PAS sous macOS (via Wine). 
+
+Lorsque vous essayez de l'ouvrir, vous verrez l'erreur:
+  "The instance of CoreWebView2 is no longer valid because 
+   the browser process crashed."
+
+───────────────────────────────────────────────────────────────────
+POURQUOI ?
+───────────────────────────────────────────────────────────────────
+
+Screen Reader Preview utilise Microsoft Edge WebView2 (basé sur 
+Chromium). Wine ne peut pas exécuter les applications Chromium 
+modernes car elles nécessitent:
+
+  • Support GPU/DirectX complet
+  • API Windows modernes (Win10/11)
+  • Architecture multi-processus complexe
+  • Mécanismes de sandboxing Windows
+
+Même avec TOUS les composants installés (WebView2, Visual C++, 
+DirectX), le processus Chromium crash systématiquement sous Wine.
+
+═══════════════════════════════════════════════════════════════════
+  ✅  SOLUTIONS ALTERNATIVES
+═══════════════════════════════════════════════════════════════════
+
+OPTION 1: Exporter le rapport HTML (RECOMMANDÉ)
+──────────────────────────────────────────────
+Au lieu de Screen Reader Preview:
+
+  1. Effectuez votre vérification dans PAC normalement
+  2. Menu: File → Export Report → HTML Format
+  3. Ouvrez le fichier HTML dans Safari ou Chrome sur macOS
+  4. Le rapport contient les mêmes informations accessibles
+
+OPTION 2: Utiliser les autres vues PAC
+───────────────────────────────────────
+PAC offre d'autres moyens de visualiser l'accessibilité:
+
+  • Logical Structure (arbre de structure)
+  • Tags (vue des balises)
+  • Reading Order (ordre de lecture)
+  • Reports (rapports textuels)
+
+OPTION 3: Windows natif
+───────────────────────
+Pour utiliser Screen Reader Preview:
+
+  • Machine virtuelle Windows (Parallels, VMware, VirtualBox)
+  • Boot Camp (Mac Intel uniquement)
+  • PC Windows séparé
+
+═══════════════════════════════════════════════════════════════════
+  ℹ️  CE QUI FONCTIONNE PARFAITEMENT
+═══════════════════════════════════════════════════════════════════
+
+Toutes les autres fonctionnalités de PAC fonctionnent sur macOS:
+
+  ✅ Vérification d'accessibilité PDF (checks complets)
+  ✅ Corrections manuelles (tags, reading order)
+  ✅ Génération de rapports
+  ✅ Export de rapports (PDF, HTML, XML)
+  ✅ Logical Structure editing
+  ✅ Metadata editing
+  ✅ Language settings
+  ✅ Alternative text management
+  
+  ❌ Screen Reader Preview uniquement (limitation Wine/Chromium)
+
+───────────────────────────────────────────────────────────────────
+
+C'est un compromis acceptable pour avoir PAC nativement sur macOS
+sans machine virtuelle Windows complète.
+
+═══════════════════════════════════════════════════════════════════
+  📖  PLUS D'INFORMATIONS
+═══════════════════════════════════════════════════════════════════
+
+Documentation technique:
+  docs/WEBVIEW2-LIMITATIONS.md
+
+Instructions de test:
+  docs/TEST-SCREEN-READER-PREVIEW.md
+
+Diagnostic WebView2:
+  /Applications/PAC\ 2024.app/Contents/Resources/launcher.sh --diagnose-webview2
+
+Site officiel PAC:
+  https://pac.pdf-accessibility.org/
+
+═══════════════════════════════════════════════════════════════════

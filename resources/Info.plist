@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    
+    <key>CFBundleExecutable</key>
+    <string>PAC2024Launcher</string>
+    
+    <key>CFBundleIconFile</key>
+    <string>icon.icns</string>
+    
+    <key>CFBundleIdentifier</key>
+    <string>com.community.pac2024</string>
+    
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    
+    <key>CFBundleName</key>
+    <string>PAC 2024</string>
+    
+    <key>CFBundleDisplayName</key>
+    <string>PAC 2024</string>
+    
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    
+    <key>CFBundleVersion</key>
+    <string>1.0.0</string>
+    
+    <key>NSHumanReadableCopyright</key>
+    <string>PAC © axes4 GmbH - Wrapper by Community</string>
+    
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    
+    <key>NSSupportsAutomaticGraphicsSwitching</key>
+    <true/>
+    
+    <key>LSMinimumSystemVersion</key>
+    <string>10.15</string>
+    
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.productivity</string>
+    
+    <!-- Support des fichiers PDF -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>pdf</string>
+            </array>
+            <key>CFBundleTypeIconFile</key>
+            <string>icon.icns</string>
+            <key>CFBundleTypeName</key>
+            <string>PDF Document</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>com.adobe.pdf</string>
+            </array>
+        </dict>
+    </array>
+    
+    <!-- Permissions -->
+    <key>NSAppleEventsUsageDescription</key>
+    <string>PAC 2024 a besoin d'accéder aux événements système pour fonctionner correctement.</string>
+    
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>PAC 2024 a besoin d'accéder au Bureau pour ouvrir et analyser les fichiers PDF.</string>
+    
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>PAC 2024 a besoin d'accéder aux Documents pour ouvrir et analyser les fichiers PDF.</string>
+    
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>PAC 2024 a besoin d'accéder aux Téléchargements pour ouvrir et analyser les fichiers PDF.</string>
+    
+    <!-- Autorisations réseau pour télécharger PAC -->
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsArbitraryLoads</key>
+        <false/>
+        <key>NSExceptionDomains</key>
+        <dict>
+            <key>pac.pdf-accessibility.org</key>
+            <dict>
+                <key>NSExceptionAllowsInsecureHTTPLoads</key>
+                <false/>
+                <key>NSIncludesSubdomains</key>
+                <true/>
+                <key>NSExceptionMinimumTLSVersion</key>
+                <string>TLSv1.2</string>
+            </dict>
+        </dict>
+    </dict>
+</dict>
+</plist>
